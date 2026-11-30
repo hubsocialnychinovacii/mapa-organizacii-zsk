@@ -67,13 +67,14 @@
 <div id="wrap">
   <div id="map"></div>
   <div id="panel">
-    <h2>Organizácie na mape (A–Z)</h2>
+    <h2>Organizácie na mape (A–Z) — spolu <span id="pocet-bodov"></span></h2>
     <div id="panel-list"></div>
   </div>
 </div>
 
 <div class="credit-box">
-  <h1>Zmapované organizácie — Žilinský kraj</h1>
+  <h1>Zmapované aktívne organizácie — Žilinský kraj</h1>
+  <p style="font-size:11px; color:#666; margin-bottom:4px;">Občianske združenia pri školách a športové kluby nie sú súčasťou mapy.</p>
   <p class="autor">Spracovala Mgr. Gabriela Blahušiaková<br>INOVIA (Social innovation hub)</p>
   <p>info@hu-si.sk | blahusiakova@inovia.sk</p>
   <p style="font-style:italic; color:#2e7d32;">🌱 Mapa žije — organizácie stále pribúdajú. Chýbate tu? Ozvite sa nám.</p>
@@ -82,7 +83,7 @@
 <div class="legend" id="legend">
   <button id="legend-close" title="Skryť legendu">✕</button>
   <h3>Legenda — klikni pre filter</h3>
-  <small>Poloha bodov je orientačná (obec/ulica).<br>Údaje: verejné registre a weby organizácií, 7/2026.</small>
+  <small>Poloha bodov je orientačná (obec/ulica).<br>Údaje: verejné registre a weby organizácií. Aktualizované 1. 12. 2026.</small>
 </div>
 <div id="legend-open">Legenda ▲</div>
 
@@ -230,6 +231,10 @@ const ORGANIZACIE = [
  forma:"Občianske združenie", ico:"", rok:"2019",
  popis:"Kultúrno-komunitný priestor a dobrovoľníctvo na Liptove. Založila Saša Matiszová.",
  web:"https://www.horydolylm.sk", fb:""},
+{n:"Centrum sociálnych služieb EDEN", k:"znevyhodneni", lat:49.0388, lng:19.7285, obec:"Liptovský Hrádok, Sady M. R. Štefánika 66/3",
+ forma:"Zariadenie ŽSK (príspevková organizácia)", ico:"42348901", rok:"",
+ popis:"Domov sociálnych služieb a špecializované zariadenie pre ľudí so zdravotným znevýhodnením, dve pracoviská v Liptovskom Hrádku. Riaditeľka Andrea Šišilová.",
+ web:"https://www.csseden.sk", fb:""},
 {n:"Centrum sociálnych služieb ANIMA", k:"seniori", lat:49.0790, lng:19.6350, obec:"Liptovský Mikuláš",
  forma:"Zariadenie ŽSK", ico:"00647799", rok:"1991",
  popis:"Zariadenie pre seniorov, domov sociálnych služieb a špecializované zariadenie.",
@@ -292,6 +297,10 @@ const ORGANIZACIE = [
  forma:"Občianske združenie", ico:"42386021", rok:"",
  popis:"Komunita podnikateliek a žien, ktoré s podnikaním začínajú — viac ako 15 rokov, vyše 50 aktívnych členiek, stretnutia, vzdelávanie a zdieľanie skúseností. Vedie Silvia Milová.",
  web:"https://www.podnikanie-zenyzilina.sk", fb:""},
+{n:"OZ Charbel", k:"znevyhodneni", lat:49.2065, lng:18.8720, obec:"Varín, Koňhorská 2193/7B",
+ forma:"Občianske združenie", ico:"54069556", rok:"2021",
+ popis:"Zmysluplne strávený čas mladých ľudí s mentálnym postihnutím — stretnutia, kurzy, výlety a pobyty, arteterapia a podpora ich rodín.",
+ web:"https://www.ozcharbel.sk", fb:""},
 {n:"Diecézna charita Žilina", k:"znevyhodneni", lat:49.2200, lng:18.7350, obec:"Žilina",
  forma:"Cirkevná organizácia", ico:"42065895", rok:"2008",
  popis:"Charitatívne a sociálne služby pre ľudí v núdzi v Žilinskej diecéze. Kontakt: Miroslav Olas.",
@@ -420,6 +429,7 @@ legendOpen.onclick = () => {
 
 // bočný zoznam A–Z
 const zoznam = document.getElementById('panel-list');
+document.getElementById('pocet-bodov').textContent = ORGANIZACIE.length;
 MARKERY
   .slice()
   .sort((a, b) => a.o.n.localeCompare(b.o.n, 'sk'))
